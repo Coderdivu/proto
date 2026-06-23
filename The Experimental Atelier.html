@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html><head>
+  <meta charset="utf-8">
+  <meta name="kombai-design-canvas" content="true">
+  <base href="http://localhost:18965/">
+  
+  
+  <script src="https://unpkg.com/@tailwindcss/browser@4"></script>
+  
+  <style>html, body { margin: 0; padding: 0; } #root { display: contents; }</style>
+</head><body>
+  <div id="root">
+<div class="bg-[#FAFAFA] text-[#050505] font-space selection:bg-[#960018] selection:text-white overflow-x-hidden" data-kid="0">
+    
+    <style data-kid="1">
+        @import url('https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@300;400;700&display=swap');
+
+        .font-anton { font-family: 'Anton', sans-serif; }
+        .font-space { font-family: 'Space Grotesk', sans-serif; }
+
+        .outline-text {
+            -webkit-text-stroke: 1.5px #050505;
+            color: transparent;
+        }
+
+        .washi-tape {
+            position: absolute;
+            background: #960018;
+            opacity: 0.9;
+            height: 20px;
+            width: 90px;
+            z-index: 20;
+            box-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+            mix-blend-mode: multiply;
+            /* Rough tape edge effect */
+            clip-path: polygon(2% 0%, 98% 0%, 100% 50%, 98% 100%, 2% 100%, 0% 50%);
+            transform: skewX(-15deg);
+        }
+
+        .ripple {
+            position: absolute;
+            background: #960018;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 50;
+            transform: scale(0);
+            mix-blend-mode: multiply;
+        }
+
+        .marquee-container {
+            display: flex;
+            overflow: hidden;
+            user-select: none;
+            gap: 2rem;
+        }
+
+        .marquee-content {
+            flex-shrink: 0;
+            display: flex;
+            justify-content: space-around;
+            gap: 2rem;
+            min-width: 100%;
+            animation: scroll 20s linear infinite;
+        }
+
+        @keyframes scroll {
+            from { transform: translateX(0); }
+            to { transform: translateX(calc(-100% - 2rem)); }
+        }
+
+        /* Jagged Torn Edge Clip Path */
+        .torn-divider {
+            clip-path: polygon(
+                0% 0%, 15% 5%, 5% 12%, 25% 18%, 10% 25%, 30% 32%, 8% 40%, 20% 48%, 5% 55%, 35% 62%, 12% 70%, 25% 78%, 5% 85%, 20% 92%, 0% 100%,
+                100% 100%, 100% 0%
+            );
+        }
+
+        .brutalist-border {
+            border: 4px solid #050505;
+            box-shadow: 8px 8px 0px #050505;
+        }
+
+        .polaroid {
+            background: #FAFAFA;
+            padding: 1rem 1rem 4rem 1rem;
+            border: 1px solid #ddd;
+            box-shadow: 5px 5px 15px rgba(0,0,0,0.08);
+        }
+
+        .draggable-item {
+            touch-action: none;
+            will-change: transform;
+        }
+    </style>
+
+    
+    <section id="hero" class="relative w-full h-screen bg-[#FAFAFA] overflow-hidden board" data-kid="2">
+        
+        <div class="absolute inset-0 opacity-[0.03] pointer-events-none select-none" data-kid="3">
+            <p class="font-anton text-[40vw] leading-none absolute -top-20 -left-20" data-kid="4">NEVANSHA</p>
+        </div>
+
+        
+        <div class="absolute bottom-12 left-6 z-50 pointer-events-none" data-kid="5">
+            <h1 class="hero-headline font-anton text-[13vw] leading-[0.8] uppercase origin-bottom-left -rotate-90 whitespace-nowrap text-[#050505]" data-kid="6">
+                NEVANSHA
+            </h1>
+        </div>
+
+        
+        <div class="absolute inset-0 z-10 pointer-events-none" data-kid="7">
+            
+            <div class="draggable-item absolute top-[10%] left-[20%] w-[480px] rotate-[-4deg] cursor-grab active:cursor-grabbing pointer-events-auto" data-kid="8">
+                <div class="p-2 bg-[#050505] brutalist-border" data-kid="9">
+                    <video src="https://videos.pexels.com/video-files/16181151/16181151-sd_960_540_30fps.mp4" poster="https://images.pexels.com/videos/16181151/glitch-glitching-glitter-background-noise-effect-16181151.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=630&w=1200" autoplay muted loop playsinline preload="metadata" class="w-full grayscale brightness-125 hover:grayscale-0" data-kid="10"></video>
+                </div>
+            </div>
+
+            
+            <div class="draggable-item absolute top-[35%] right-[10%] w-[360px] rotate-[12deg] cursor-grab active:cursor-grabbing pointer-events-auto" data-kid="11">
+                <img src="https://images.unsplash.com/photo-1685364200254-68343ca1dab9?auto=format&w=600&q=80&fit=crop" class="w-full h-auto shadow-2xl border-2 border-white/20" alt="Torn Poster" decoding="async" loading="lazy" data-kid="12">
+            </div>
+
+            
+            <div class="draggable-item absolute bottom-[15%] left-[35%] w-[300px] rotate-[-15deg] cursor-grab active:cursor-grabbing pointer-events-auto" data-kid="13">
+                <div class="p-4 bg-[#960018] shadow-2xl transform hover:scale-110" data-kid="14">
+                    <img src="https://images.unsplash.com/photo-1699568542334-ae921d8347ee?auto=format&w=600&q=80&fit=crop" class="w-full h-auto mix-blend-multiply contrast-125" alt="Graphic" decoding="async" loading="lazy" data-kid="15">
+                </div>
+            </div>
+
+            
+            <div class="draggable-item absolute top-[15%] right-[35%] w-[200px] rotate-[22deg] cursor-grab active:cursor-grabbing pointer-events-auto" data-kid="16">
+                <div class="polaroid border-[10px] border-[#FAFAFA]" data-kid="17">
+                    <img src="https://images.unsplash.com/photo-1482160549825-59d1b23cb208?auto=format&w=400&q=80&fit=crop" class="w-full h-40 object-cover grayscale" decoding="async" loading="lazy" data-kid="18">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <section id="agitation" class="relative w-full min-h-screen flex flex-col md:flex-row overflow-hidden border-b-8 border-[#050505]" data-kid="19">
+        
+        <div class="w-full md:w-1/2 bg-[#FAFAFA] p-12 md:p-24 flex flex-col justify-center relative" data-kid="20">
+            <div class="absolute inset-0 overflow-hidden opacity-[0.12] pointer-events-none select-none" data-kid="21">
+                <div class="font-anton text-[20rem] leading-none absolute -top-10 -left-10 rotate-[-10deg] outline-text" data-kid="22">STALE</div>
+                <div class="font-anton text-[20rem] leading-none absolute bottom-5 right-5 rotate-[8deg] outline-text" data-kid="23">SAFE</div>
+            </div>
+            <div class="relative z-10 max-w-xl" data-kid="24">
+                <h2 class="font-anton text-8xl md:text-9xl mb-12 text-[#050505] leading-[0.85] tracking-tighter" data-kid="25">THE<br data-kid="26">AGITATION.</h2>
+                <div class="space-y-8 font-space text-2xl text-[#050505]" data-kid="27">
+                    <p class="leading-tight" data-kid="28">A cacophony of generic templates and safe decisions. Your brand is drowning in the shallow end of the corporate pool.</p>
+                    <div class="p-6 bg-[#050505] text-[#FAFAFA] transform -rotate-1" data-kid="29">
+                         <p class="font-bold italic" data-kid="30">"Safe" is just another word for "forgotten".</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        
+        <div class="absolute left-1/2 top-0 bottom-0 w-48 -translate-x-1/2 z-20 pointer-events-none hidden md:block torn-divider bg-[#FAFAFA] shadow-[-30px_0_40px_rgba(0,0,0,0.15)] border-r-4 border-white/30" data-kid="31"></div>
+
+        
+        <div class="w-full md:w-1/2 bg-[#960018] p-12 md:p-24 flex items-center justify-center overflow-hidden" data-kid="32">
+            <div class="relative" data-kid="33">
+                <div class="absolute -inset-16 bg-[#FAFAFA]/5 blur-3xl rounded-full" data-kid="34"></div>
+                <div class="w-72 h-72 bg-[#FAFAFA] flex items-center justify-center p-8 transform rotate-6 brutalist-border relative z-10 shadow-[20px_20px_0_#050505]" data-kid="35">
+                    <span class="font-anton text-[#050505] text-8xl" data-kid="36">FIX</span>
+                </div>
+                <div class="absolute -top-12 -right-12 w-32 h-32 bg-[#050505] text-white rounded-full flex items-center justify-center font-anton text-2xl rotate-[15deg] z-20 border-4 border-[#FAFAFA]" data-kid="37">ATELIER</div>
+            </div>
+        </div>
+    </section>
+
+    
+    <section id="lab" class="relative w-full py-24 md:py-32 bg-[#FAFAFA] overflow-hidden" data-kid="38">
+        <div class="container mx-auto px-12 relative z-10" data-kid="39">
+            <div class="mb-20" data-kid="40">
+                <h2 class="font-anton text-[10vw] uppercase text-[#050505] leading-none" data-kid="41">THE LAB</h2>
+                <p class="font-space text-xl max-w-md mt-4 ml-2" data-kid="42">Experimental strategies for a post-grid world.</p>
+            </div>
+
+            
+            <div class="relative h-[800px] w-full max-w-6xl mx-auto pinboard" data-kid="43">
+                
+                <div class="service-card absolute top-[5%] left-[5%] w-full max-w-sm bg-white p-8 brutalist-border transform rotate-[-3deg] z-10 hover-wobble cursor-crosshair" data-kid="44">
+                    <div class="washi-tape -top-5 -left-8 rotate-[-15deg]" data-kid="45"></div>
+                    <div class="font-anton text-4xl mb-4" data-kid="46">TACTICAL BRANDING</div>
+                    <p class="font-space text-lg opacity-80 mb-6" data-kid="47">Deconstructing your industry's visual language to identify the cracks where we strike.</p>
+                    <div class="font-anton text-xl text-[#960018]" data-kid="48">[ ANALYZE ]</div>
+                </div>
+
+                
+                <div class="service-card absolute top-[15%] right-[10%] w-full max-w-sm bg-white p-10 brutalist-border transform rotate-[6deg] z-20 hover-wobble cursor-crosshair" data-kid="49">
+                    <div class="washi-tape -top-4 -right-10 rotate-[25deg]" data-kid="50"></div>
+                    <div class="font-anton text-4xl mb-4" data-kid="51">VISUAL ANARCHY</div>
+                    <p class="font-space text-lg opacity-80 mb-6" data-kid="52">Brutalist, anti-design, and chaotic aesthetics that command immediate scroll-stop attention.</p>
+                    <div class="font-anton text-xl text-[#960018]" data-kid="53">[ EXECUTE ]</div>
+                </div>
+
+                
+                <div class="service-card absolute bottom-[10%] left-[25%] w-full max-w-sm bg-white p-8 brutalist-border transform rotate-[-4deg] z-15 hover-wobble cursor-crosshair" data-kid="54">
+                    <div class="washi-tape bottom-[-12px] left-[-20px] rotate-[10deg]" data-kid="55"></div>
+                    <div class="font-anton text-4xl mb-4" data-kid="56">GLITCH MOTION</div>
+                    <video src="https://videos.pexels.com/video-files/4990249/4990249-sd_640_360_30fps.mp4" poster="https://images.pexels.com/videos/4990249/pexels-photo-4990249.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=630&w=1200" autoplay muted loop playsinline class="w-full h-32 object-cover my-4 grayscale" data-kid="57"></video>
+                    <div class="font-anton text-xl text-[#960018]" data-kid="58">[ KINETIC ]</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <section id="evidence" class="relative w-full py-24 bg-[#050505] overflow-hidden" data-kid="59">
+        <div class="container mx-auto px-12 relative z-10" data-kid="60">
+            <h2 class="font-anton text-[10vw] uppercase text-[#FAFAFA] text-right mb-16 outline-text" data-kid="61">EVIDENCE</h2>
+
+            <div class="columns-1 md:columns-2 lg:columns-3 gap-16 space-y-16 pb-24" data-kid="62">
+                
+                <div class="evidence-item break-inside-avoid relative group cursor-pointer overflow-hidden" data-kid="63">
+                    <div class="polaroid bg-[#FAFAFA] transform rotate-[-4deg] group-hover:rotate-0 transition-transform duration-500 shadow-[10px_10px_0_#960018]" data-kid="64">
+                        <img src="https://images.unsplash.com/photo-1614053622765-81c37c617c20?auto=format&w=600&q=80&fit=crop" class="w-full h-auto grayscale group-hover:grayscale-0 transition-all duration-700 border-4 border-[#050505]" alt="Project 1" decoding="async" loading="lazy" data-kid="65">
+                        <div class="absolute bottom-4 left-6 font-anton text-2xl text-[#050505]" data-kid="66">STREET_VIBE_01</div>
+                        <div class="absolute bottom-4 right-6 font-space text-xs text-[#050505]/40 font-bold" data-kid="67">#2024_LAB</div>
+                    </div>
+                </div>
+
+                
+                <div class="evidence-item break-inside-avoid relative group cursor-pointer overflow-hidden pt-12" data-kid="68">
+                    <div class="polaroid bg-[#FAFAFA] transform rotate-[5deg] group-hover:rotate-0 transition-transform duration-500 shadow-[12px_12px_0_#960018]" data-kid="69">
+                        <img src="https://images.unsplash.com/photo-1552742022-aa69993c78f9?auto=format&w=600&q=80&fit=crop" class="w-full h-auto grayscale group-hover:grayscale-0 transition-all duration-700 border-4 border-[#050505]" alt="Project 2" decoding="async" loading="lazy" data-kid="70">
+                        <div class="absolute bottom-4 left-6 font-anton text-2xl text-[#050505]" data-kid="71">POST_GEN_CHAOS</div>
+                    </div>
+                </div>
+
+                
+                <div class="evidence-item break-inside-avoid relative group cursor-pointer overflow-hidden" data-kid="72">
+                    <div class="polaroid bg-[#FAFAFA] transform rotate-[-2deg] group-hover:rotate-0 transition-transform duration-500 shadow-[8px_8px_0_#960018]" data-kid="73">
+                        <img src="https://images.unsplash.com/photo-1699306080297-5fbf0dcfafbf?auto=format&w=600&q=80&fit=crop" class="w-full h-auto grayscale group-hover:grayscale-0 transition-all duration-700 border-4 border-[#050505]" alt="Project 3" decoding="async" loading="lazy" data-kid="74">
+                        <div class="absolute bottom-4 left-6 font-anton text-2xl text-[#050505]" data-kid="75">BRUTAL_BLUEPRINT</div>
+                    </div>
+                </div>
+
+                
+                <div class="evidence-item break-inside-avoid relative group cursor-pointer overflow-hidden pt-8" data-kid="76">
+                    <div class="polaroid bg-[#FAFAFA] transform rotate-[3deg] group-hover:rotate-0 transition-transform duration-500 shadow-[10px_10px_0_#960018]" data-kid="77">
+                        <img src="https://images.unsplash.com/photo-1618327907215-4e514efabd41?auto=format&w=600&q=80&fit=crop" class="w-full h-auto grayscale group-hover:grayscale-0 transition-all duration-700 border-4 border-[#050505]" alt="Project 4" decoding="async" loading="lazy" data-kid="78">
+                        <div class="absolute bottom-4 left-6 font-anton text-2xl text-[#050505]" data-kid="79">RAW_POSTER_STUDY</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <footer class="relative w-full bg-[#FAFAFA] py-24 border-t-8 border-[#050505] overflow-hidden" data-kid="80">
+        <div class="marquee-container py-6" data-kid="81">
+            <div class="marquee-content" style="animation-duration: 12s;" data-kid="82">
+                <span class="font-anton text-[25vw] outline-text leading-none uppercase" data-kid="83">NEVANSHA</span>
+                <span class="font-anton text-[25vw] outline-text leading-none uppercase" data-kid="84">NEVANSHA</span>
+            </div>
+            <div class="marquee-content" style="animation-duration: 12s;" data-kid="85">
+                <span class="font-anton text-[25vw] outline-text leading-none uppercase" data-kid="86">NEVANSHA</span>
+                <span class="font-anton text-[25vw] outline-text leading-none uppercase" data-kid="87">NEVANSHA</span>
+            </div>
+        </div>
+
+        <div class="container mx-auto px-12 mt-12 flex flex-col md:flex-row justify-between items-end gap-12" data-kid="88">
+            <div class="max-w-md" data-kid="89">
+                <p class="font-anton text-4xl mb-6" data-kid="90">READY TO BREAK THE GRID?</p>
+                <a href="mailto:chaos@nevansha.agency" class="font-space text-2xl font-bold bg-[#050505] text-[#FAFAFA] px-10 py-4 inline-block transform hover:-translate-y-2 transition-transform" data-kid="91">CHAOS@NEVANSHA.AGENCY</a>
+            </div>
+            <div class="flex flex-col items-end" data-kid="92">
+                <div class="bg-[#050505] text-white p-4 font-space text-sm tracking-tighter mb-4" data-kid="93">
+                    © 2024 NEVANSHA EXPERIMENTAL ATELIER. ALL RIGHTS DISCARDED.
+                </div>
+                <div class="flex gap-6 font-anton text-2xl" data-kid="94">
+                    <a href="#" class="hover:text-[#960018] transition-colors" data-kid="95">TW</a>
+                    <a href="#" class="hover:text-[#960018] transition-colors" data-kid="96">IG</a>
+                    <a href="#" class="hover:text-[#960018] transition-colors" data-kid="97">LI</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js" data-kid="98"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js" data-kid="99"></script>
+    <script type="module" data-kid="100">
+        import { animate, createDraggable } from 'https://esm.sh/animejs@4';
+
+        // 1. Drag Physics for Hero Elements
+        const draggableItems = document.querySelectorAll('.draggable-item');
+        draggableItems.forEach(item => {
+            createDraggable(item, {
+                container: '.board',
+                releaseStiffness: 140,
+                releaseDamping: 18,
+                maxVelocity: 10
+            });
+        });
+
+        // 2. Wobble Reaction for Lab Cards
+        const serviceCards = document.querySelectorAll('.service-card');
+        serviceCards.forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                // Get current rotation to oscillate from it
+                const currentRot = gsap.getProperty(card, "rotate") || 0;
+                animate(card, {
+                    rotate: [currentRot, currentRot - 8, currentRot + 6, currentRot - 4, currentRot + 2, currentRot],
+                    duration: 700,
+                    ease: 'outElastic(1, 0.4)'
+                });
+            });
+        });
+
+        // 3. Ripple Effect for Evidence Items
+        const evidenceItems = document.querySelectorAll('.evidence-item');
+        evidenceItems.forEach(item => {
+            item.addEventListener('mousedown', (e) => {
+                const rect = item.getBoundingClientRect();
+                const ripple = document.createElement('span');
+                ripple.className = 'ripple w-32 h-32';
+                ripple.style.left = (e.clientX - rect.left - 64) + 'px';
+                ripple.style.top = (e.clientY - rect.top - 64) + 'px';
+                item.appendChild(ripple);
+
+                animate(ripple, {
+                    scale: [0, 12],
+                    opacity: [0.8, 0],
+                    duration: 500,
+                    ease: 'out(4)',
+                    onComplete: () => ripple.remove()
+                });
+            });
+        });
+
+        // 4. Parallax and GSAP Extras
+        gsap.registerPlugin(ScrollTrigger);
+        
+        gsap.to('.hero-headline', {
+            scrollTrigger: {
+                trigger: '#hero',
+                start: 'top top',
+                end: 'bottom top',
+                scrub: true
+            },
+            y: -100
+        });
+
+        // Torn divider shadow animation
+        gsap.to('.torn-divider', {
+            scrollTrigger: {
+                trigger: '#agitation',
+                start: 'top 80%',
+                end: 'top 20%',
+                scrub: true
+            },
+            x: 20
+        });
+    </script>
+</div>
+</div>
+  
+  
+</body></html>

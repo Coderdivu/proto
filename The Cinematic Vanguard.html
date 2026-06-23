@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html><head>
+  <meta charset="utf-8">
+  <meta name="kombai-design-canvas" content="true">
+  <base href="http://localhost:18965/">
+  
+  
+  <script src="https://unpkg.com/@tailwindcss/browser@4"></script>
+  
+  <style>html, body { margin: 0; padding: 0; } #root { display: contents; }</style>
+</head><body>
+  <div id="root">
+<style data-kid="0">
+    @import url('https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@300;400;700&display=swap');
+
+    :root {
+        --color-bg: #050505;
+        --color-text: #FAFAFA;
+        --color-accent: #960018;
+    }
+
+    body {
+        background-color: var(--color-bg);
+        color: var(--color-text);
+        font-family: 'Space Grotesk', sans-serif;
+        margin: 0;
+        overflow-x: hidden;
+    }
+
+    .font-anton { font-family: 'Anton', sans-serif; }
+    .font-space { font-family: 'Space Grotesk', sans-serif; }
+
+    /* Custom Cursor */
+    #custom-cursor {
+        position: fixed;
+        width: 12px;
+        height: 12px;
+        background: var(--color-text);
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 9999;
+        mix-blend-mode: difference;
+    }
+
+    /* Film Strip Texture */
+    .film-strip {
+        background: repeating-linear-gradient(90deg, #1a1a1a, #1a1a1a 8px, #333 8px, #333 12px);
+    }
+
+    /* Scroll Progress Bar */
+    #progress-bar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 0%;
+        height: 2px;
+        background: var(--color-accent);
+        z-index: 10000;
+    }
+
+    .spotlight-reveal {
+        mask-image: radial-gradient(circle at var(--x, 50%) var(--y, 50%), black 0%, transparent 70%);
+        -webkit-mask-image: radial-gradient(circle at var(--x, 50%) var(--y, 50%), black 0%, transparent 70%);
+    }
+
+    /* Smooth Scroll adjustments */
+    html.lenis {
+        height: auto;
+    }
+    .lenis.lenis-smooth {
+        scroll-behavior: auto;
+    }
+    .lenis.lenis-smooth [data-lenis-prevent] {
+        overscroll-behavior: contain;
+    }
+    .lenis.lenis-stopped {
+        overflow: hidden;
+    }
+</style>
+<link rel="stylesheet" href="https://unpkg.com/lenis@1/dist/lenis.css" data-kid="1">
+
+
+<div id="progress-bar" data-kid="2"></div>
+
+
+<div id="custom-cursor" data-kid="3"></div>
+
+
+<nav class="fixed top-0 left-0 w-full z-[100] px-8 py-6 flex justify-between items-center mix-blend-difference pointer-events-none" data-kid="4">
+    <div class="pointer-events-auto" data-kid="5">
+        <a href="#" class="font-anton text-2xl tracking-tighter" data-kid="6">NEVANSHA</a>
+    </div>
+    <div class="hidden md:flex gap-10 pointer-events-auto" data-kid="7">
+        <a href="#chaos" class="font-space text-[10px] uppercase tracking-[0.4em] hover:text-[#960018] transition-colors duration-300" data-kid="8">Chaos</a>
+        <a href="#solution" class="font-space text-[10px] uppercase tracking-[0.4em] hover:text-[#960018] transition-colors duration-300" data-kid="9">Solution</a>
+        <a href="#reel" class="font-space text-[10px] uppercase tracking-[0.4em] hover:text-[#960018] transition-colors duration-300" data-kid="10">Studio</a>
+    </div>
+    <div class="pointer-events-auto" data-kid="11">
+        <button class="font-space text-[10px] uppercase tracking-[0.4em] border border-white/20 px-6 py-2 rounded-full hover:bg-white hover:text-black transition-all duration-300" data-kid="12">Contact</button>
+    </div>
+</nav>
+
+
+<section id="hero" class="relative w-full h-[150vh] bg-black" data-kid="13">
+    <div class="sticky top-0 h-screen w-full overflow-hidden flex items-center justify-center" data-kid="14">
+        
+        <div class="absolute inset-0 z-0" data-kid="15">
+            <video src="https://videos.pexels.com/video-files/3971197/3971197-hd_1920_1080_24fps.mp4" poster="https://images.pexels.com/videos/3971197/abstract-colours-food-colouring-macro-3971197.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=630&w=1200" autoplay muted loop playsinline class="w-full h-full object-cover opacity-70 mix-blend-luminosity" data-kid="16"></video>
+            <div class="absolute inset-0 bg-[#960018]/30 mix-blend-overlay" data-kid="17"></div>
+            <div class="absolute inset-0 bg-gradient-to-b from-black/60 via-transparent to-black/80" data-kid="18"></div>
+        </div>
+
+        
+        <div class="relative z-10 text-center will-change-transform" id="hero-headline-container" data-kid="19">
+            <h1 id="hero-title" class="font-anton text-[clamp(100px,22vw,450px)] leading-none tracking-tighter text-[#FAFAFA] select-none" data-kid="20">
+                NEVANSHA
+            </h1>
+            <p id="hero-subtitle" class="font-space text-sm md:text-xl font-bold uppercase tracking-[1em] text-[#FAFAFA] mt-8 translate-y-10" data-kid="21">The Cinematic Vanguard</p>
+        </div>
+
+        
+        <div class="absolute bottom-10 left-10 flex flex-col gap-2 opacity-40" data-kid="22">
+            <span class="font-space text-[8px] uppercase tracking-widest" data-kid="23">Scroll to begin</span>
+            <div class="w-20 h-[1px] bg-white origin-left" id="scroll-line" data-kid="24"></div>
+        </div>
+    </div>
+</section>
+
+
+<section id="chaos" class="relative w-full min-h-screen bg-[#050505] py-20 md:py-40 overflow-hidden flex flex-col justify-center chaos-section" data-kid="25">
+    
+    <div class="absolute inset-0 flex items-center justify-center pointer-events-none z-0" data-kid="26">
+        <h2 id="chaos-ghost" class="font-anton text-[28vw] text-white/[0.02] select-none leading-none tracking-tighter" data-kid="27">THE CHAOS</h2>
+    </div>
+
+    
+    <div id="chaos-spotlight" class="absolute inset-0 z-5 pointer-events-none opacity-0" style="background: radial-gradient(circle 500px at var(--mouse-x, 50%) var(--mouse-y, 50%), transparent 0%, rgba(5,5,5,0.95) 100%);" data-kid="28"></div>
+
+    <div class="container mx-auto px-10 relative z-10" data-kid="29">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-10 items-center" data-kid="30">
+            
+            <div class="md:col-span-5 relative group" data-scroll data-scroll-speed="0.1" data-kid="31">
+                <div class="absolute -inset-4 border border-[#960018]/20 group-hover:border-[#960018]/50 transition-colors duration-700" data-kid="32"></div>
+                <div class="aspect-[4/5] overflow-hidden" data-kid="33">
+                    <img src="https://images.unsplash.com/photo-1649307008469-2cf0dfe23134?auto=format&w=800&q=80&fit=crop" alt="Shattered Sculpture" class="w-full h-full object-cover grayscale brightness-50 group-hover:brightness-90 group-hover:scale-105 transition-all duration-1000" decoding="async" loading="lazy" data-kid="34">
+                </div>
+                <div class="mt-6" data-kid="35">
+                    <span class="font-space text-[10px] text-[#960018] uppercase tracking-[0.5em]" data-kid="36">01 / Fragility</span>
+                </div>
+            </div>
+
+            
+            <div class="md:col-span-2 hidden md:flex flex-col items-center justify-center gap-20" data-kid="37">
+                <div class="w-[1px] h-40 bg-gradient-to-b from-transparent via-[#960018] to-transparent" data-kid="38"></div>
+            </div>
+
+            
+            <div class="md:col-span-5 md:mt-60 relative group" data-scroll data-scroll-speed="0.2" data-kid="39">
+                <div class="absolute -inset-4 border border-[#960018]/20 group-hover:border-[#960018]/50 transition-colors duration-700" data-kid="40"></div>
+                <div class="aspect-[4/5] overflow-hidden" data-kid="41">
+                    <img src="https://images.unsplash.com/photo-1771426399868-d2a14ac796ec?auto=format&w=800&q=80&fit=crop" alt="Fragmented Head" class="w-full h-full object-cover grayscale brightness-50 group-hover:brightness-90 group-hover:scale-105 transition-all duration-1000" decoding="async" loading="lazy" data-kid="42">
+                </div>
+                <div class="mt-6 text-right" data-kid="43">
+                    <span class="font-space text-[10px] text-[#960018] uppercase tracking-[0.5em]" data-kid="44">02 / Obsolescence</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<section id="solution" class="relative w-full h-[200vh]" data-kid="45">
+    <div class="sticky top-0 h-screen w-full overflow-hidden flex items-center justify-center" data-kid="46">
+        
+        <div id="curtain-l" class="absolute top-0 left-0 w-1/2 h-full bg-[#050505] z-30 border-r border-[#960018]/20 flex items-center justify-end px-20" data-kid="47">
+            <span class="font-anton text-white/5 text-9xl select-none translate-x-1/2" data-kid="48">CONV</span>
+        </div>
+        
+        
+        <div id="curtain-r" class="absolute top-0 right-0 w-1/2 h-full bg-[#050505] z-30 border-l border-[#960018]/20 flex items-center justify-start px-20" data-kid="49">
+            <span class="font-anton text-white/5 text-9xl select-none -translate-x-1/2" data-kid="50">ERT</span>
+        </div>
+
+        
+        <div class="absolute inset-0 bg-[#FAFAFA] z-20 flex flex-col items-center justify-center px-10 text-center" style="background-image: radial-gradient(#960018 0.5px, transparent 0.5px); background-size: 40px 40px; background-position: center;" data-kid="51">
+            <div class="mb-10 w-px h-24 bg-[#960018]" data-kid="52"></div>
+            <span class="font-space text-[#960018] text-sm tracking-[1em] mb-6 uppercase font-bold" data-kid="53">The Solution</span>
+            <h2 class="font-anton text-[#050505] text-[7vw] leading-[0.85] max-w-5xl uppercase" data-kid="54">
+                WE CONVERT CHAOS INTO<br data-kid="55">ELITE COHESION
+            </h2>
+            <p class="font-space text-[#050505]/60 text-sm max-w-lg mt-12 tracking-widest leading-relaxed" data-kid="56">
+                Strategic theatricality meets architectural precision. We rebuild brand narratives from the shards of digital noise.
+            </p>
+        </div>
+        
+        
+        <div id="split-line" class="absolute top-0 left-1/2 -translate-x-1/2 w-[1px] h-full bg-[#960018]/50 z-40" data-kid="57"></div>
+    </div>
+</section>
+
+
+<section id="reel" class="relative w-full h-[300vh] bg-[#050505] overflow-hidden" data-kid="58">
+    <div class="sticky top-0 h-screen w-full flex flex-col items-center justify-center" data-kid="59">
+        
+        <div class="absolute top-20 left-10 z-10 mix-blend-difference" data-kid="60">
+            <h2 class="font-anton text-6xl tracking-tighter" data-kid="61">STUDIO REEL</h2>
+            <p class="font-space text-[10px] uppercase tracking-[0.5em] text-[#960018] mt-2" data-kid="62">Avant-Garde Portfolio 2024</p>
+        </div>
+
+        
+        <div id="reel-track" class="flex gap-20 px-[20vw] items-center" data-kid="63">
+            
+            
+            <div class="panel shrink-0 w-[70vw] h-[65vh] relative overflow-hidden group" data-kid="64">
+                <div class="absolute inset-0 bg-black/60 z-10 group-hover:bg-black/20 transition-all duration-700" data-kid="65"></div>
+                <img src="https://images.unsplash.com/photo-1779912217733-0b7df75b5083?auto=format&w=1400&q=80&fit=crop" alt="Editorial" class="reel-img absolute inset-0 w-full h-[140%] object-cover -top-[20%] filter grayscale contrast-125" decoding="async" loading="lazy" data-kid="66">
+                <div class="absolute bottom-10 left-10 z-20" data-kid="67">
+                    <p class="font-space text-[#FAFAFA]/50 text-[10px] tracking-widest uppercase mb-4" data-kid="68">Paris Fashion Week / 001</p>
+                    <h3 class="font-anton text-[#FAFAFA] text-6xl uppercase tracking-tighter" data-kid="69">THE CRIMSON EDGE</h3>
+                    <div class="mt-6 overflow-hidden" data-kid="70">
+                        <span class="block translate-y-full group-hover:translate-y-0 transition-transform duration-500 font-space text-[10px] tracking-widest" data-kid="71">VIEW CASE STUDY —&gt;</span>
+                    </div>
+                </div>
+            </div>
+
+            
+            <div class="panel shrink-0 w-[50vw] h-[65vh] relative overflow-hidden group" data-kid="72">
+                <div class="absolute inset-0 bg-black/60 z-10 group-hover:bg-black/20 transition-all duration-700" data-kid="73"></div>
+                <img src="https://images.pexels.com/photos/28751624/pexels-photo-28751624.jpeg?auto=compress&cs=tinysrgb&w=1200&q=80" alt="Void" class="reel-img absolute inset-0 w-full h-[140%] object-cover -top-[20%] filter grayscale" decoding="async" loading="lazy" data-kid="74">
+                <div class="absolute bottom-10 left-10 z-20" data-kid="75">
+                    <p class="font-space text-[#FAFAFA]/50 text-[10px] tracking-widest uppercase mb-4" data-kid="76">Cinematography / 002</p>
+                    <h3 class="font-anton text-[#FAFAFA] text-6xl uppercase tracking-tighter" data-kid="77">VOID AESTHETICS</h3>
+                </div>
+            </div>
+
+            
+            <div class="panel shrink-0 w-[70vw] h-[65vh] relative overflow-hidden group" data-kid="78">
+                <div class="absolute inset-0 bg-black/60 z-10 group-hover:bg-black/20 transition-all duration-700" data-kid="79"></div>
+                <img src="https://images.unsplash.com/photo-1770752724428-10f43a3a0357?auto=format&w=1400&q=80&fit=crop" alt="Last Frame" class="reel-img absolute inset-0 w-full h-[140%] object-cover -top-[20%] filter grayscale brightness-75" decoding="async" loading="lazy" data-kid="80">
+                <div class="absolute bottom-10 left-10 z-20" data-kid="81">
+                    <p class="font-space text-[#FAFAFA]/50 text-[10px] tracking-widest uppercase mb-4" data-kid="82">Editorial / 003</p>
+                    <h3 class="font-anton text-[#FAFAFA] text-6xl uppercase tracking-tighter" data-kid="83">THE LAST FRAME</h3>
+                </div>
+            </div>
+
+            
+            <div class="panel shrink-0 w-[50vw] h-[65vh] relative overflow-hidden group" data-kid="84">
+                <div class="absolute inset-0 bg-black/60 z-10 group-hover:bg-black/20 transition-all duration-700" data-kid="85"></div>
+                <img src="https://images.unsplash.com/photo-1762504013915-c1faf57f291b?auto=format&w=1200&q=80&fit=crop" alt="Veil" class="reel-img absolute inset-0 w-full h-[140%] object-cover -top-[20%] filter grayscale contrast-110" decoding="async" loading="lazy" data-kid="86">
+                <div class="absolute bottom-10 left-10 z-20" data-kid="87">
+                    <p class="font-space text-[#FAFAFA]/50 text-[10px] tracking-widest uppercase mb-4" data-kid="88">Architecture / 004</p>
+                    <h3 class="font-anton text-[#FAFAFA] text-6xl uppercase tracking-tighter" data-kid="89">VEILED SILENCE</h3>
+                </div>
+            </div>
+
+        </div>
+
+        
+        <div class="absolute bottom-20 left-1/2 -translate-x-1/2 w-96 h-[1px] bg-white/10 overflow-hidden" data-kid="90">
+            <div id="reel-progress" class="w-full h-full bg-[#960018] -translate-x-full" data-kid="91"></div>
+        </div>
+    </div>
+</section>
+
+
+<section id="cta" class="relative w-full h-screen bg-[#960018] flex items-center justify-center overflow-hidden" data-kid="92">
+    
+    <div class="absolute inset-0 opacity-20 pointer-events-none film-strip h-2" data-kid="93"></div>
+    <div class="absolute bottom-0 inset-x-0 opacity-20 pointer-events-none film-strip h-2" data-kid="94"></div>
+
+    <div class="container mx-auto px-10 flex flex-col items-center" data-kid="95">
+        <div id="magnetic-target" class="text-center group" data-kid="96">
+            <h2 id="cta-ready" class="font-anton text-[#FAFAFA] text-[clamp(100px,25vw,450px)] leading-none select-none tracking-tighter cursor-none" data-kid="97">
+                READY.
+            </h2>
+            <div class="relative mt-10 pointer-events-auto flex flex-col items-center" data-kid="98">
+                <button id="magnetic-btn" class="px-16 py-6 bg-[#FAFAFA] text-[#050505] font-space font-bold text-xl uppercase tracking-[0.5em] shadow-2xl cursor-none" data-kid="99">
+                    Start The Fix
+                </button>
+                <p class="font-space text-xs uppercase tracking-[0.8em] text-white/50 mt-12 opacity-0 group-hover:opacity-100 transition-opacity duration-500" data-kid="100">NevAnsha Agency &copy; 2024</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<footer class="bg-[#050505] py-20 px-10 border-t border-white/5" data-kid="101">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-20" data-kid="102">
+        <div class="md:col-span-2" data-kid="103">
+            <h4 class="font-anton text-4xl mb-8" data-kid="104">NEVANSHA</h4>
+            <p class="font-space text-sm text-white/40 max-w-sm tracking-widest leading-relaxed" data-kid="105">
+                We craft theatrical brand experiences that defy the digital entropy. Architecture of the elite.
+            </p>
+        </div>
+        <div data-kid="106">
+            <span class="font-space text-[10px] uppercase tracking-widest text-[#960018] block mb-8" data-kid="107">Socials</span>
+            <ul class="flex flex-col gap-4 font-space text-sm tracking-widest" data-kid="108">
+                <li data-kid="109"><a href="#" class="hover:text-[#960018] transition-colors" data-kid="110">Instagram</a></li>
+                <li data-kid="111"><a href="#" class="hover:text-[#960018] transition-colors" data-kid="112">Vimeo</a></li>
+                <li data-kid="113"><a href="#" class="hover:text-[#960018] transition-colors" data-kid="114">LinkedIn</a></li>
+            </ul>
+        </div>
+        <div data-kid="115">
+            <span class="font-space text-[10px] uppercase tracking-widest text-[#960018] block mb-8" data-kid="116">Studio</span>
+            <ul class="flex flex-col gap-4 font-space text-sm tracking-widest" data-kid="117">
+                <li data-kid="118">London / Paris</li>
+                <li data-kid="119">hello@nevansha.agency</li>
+                <li data-kid="120">+44 20 7946 0123</li>
+            </ul>
+        </div>
+    </div>
+</footer>
+
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js" data-kid="121"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js" data-kid="122"></script>
+<script type="module" data-kid="123">
+    import Lenis from "https://esm.sh/lenis@1"
+    import { animate } from "https://cdn.jsdelivr.net/npm/motion@12/+esm"
+
+    gsap.registerPlugin(ScrollTrigger);
+
+    // 1. Lenis Smooth Scroll
+    const lenis = new Lenis({
+        duration: 1.2,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+    })
+
+    function raf(time) {
+        lenis.raf(time)
+        requestAnimationFrame(raf)
+    }
+    requestAnimationFrame(raf)
+
+    // 2. Custom Cursor & Spotlight
+    const cursor = document.querySelector("#custom-cursor");
+    const chaosSpotlight = document.querySelector("#chaos-spotlight");
+    const chaosSection = document.querySelector(".chaos-section");
+
+    window.addEventListener("pointermove", (e) => {
+        gsap.to(cursor, {
+            x: e.clientX - 6,
+            y: e.clientY - 6,
+            duration: 0.1,
+            ease: "power2.out"
+        });
+
+        if (chaosSection) {
+            const rect = chaosSection.getBoundingClientRect();
+            if (e.clientY >= rect.top && e.clientY <= rect.bottom) {
+                gsap.to(chaosSpotlight, { opacity: 1, duration: 1 });
+                chaosSection.style.setProperty('--mouse-x', (e.clientX) + 'px');
+                chaosSection.style.setProperty('--mouse-y', (e.clientY - rect.top) + 'px');
+            } else {
+                gsap.to(chaosSpotlight, { opacity: 0, duration: 1 });
+            }
+        }
+    });
+
+    // 3. Hero Animation
+    const heroTl = gsap.timeline({
+        scrollTrigger: {
+            trigger: "#hero",
+            start: "top top",
+            end: "bottom top",
+            scrub: 1,
+        }
+    });
+
+    heroTl.to("#hero-title", { scale: 12, opacity: 0, ease: "none" }, 0)
+          .to("#hero-subtitle", { y: -150, opacity: 0, ease: "none" }, 0);
+
+    gsap.to("#scroll-line", {
+        scaleX: 0,
+        transformOrigin: "left",
+        scrollTrigger: {
+            trigger: "#hero",
+            start: "top top",
+            end: "30% top",
+            scrub: 1,
+        }
+    });
+
+    // 4. Chaos Parallax
+    gsap.to("#chaos-ghost", {
+        xPercent: -50,
+        scrollTrigger: {
+            trigger: "#chaos",
+            start: "top bottom",
+            end: "bottom top",
+            scrub: 1,
+        }
+    });
+
+    // 5. Solution Transition (Curtain)
+    const transitionTl = gsap.timeline({
+        scrollTrigger: {
+            trigger: "#solution",
+            start: "top top",
+            end: "bottom top",
+            scrub: 1,
+            pin: true
+        }
+    });
+
+    transitionTl.to("#curtain-l", { xPercent: -100, ease: "power2.inOut" }, 0)
+                .to("#curtain-r", { xPercent: 100, ease: "power2.inOut" }, 0)
+                .to("#split-line", { opacity: 0, scaleY: 0, ease: "power2.inOut" }, 0);
+
+    // 6. Studio Reel (Horizontal)
+    const reelTrack = document.querySelector("#reel-track");
+    const reelTween = gsap.to(reelTrack, {
+        x: () => -(reelTrack.scrollWidth - window.innerWidth),
+        ease: "none",
+        scrollTrigger: {
+            trigger: "#reel",
+            start: "top top",
+            end: "bottom top",
+            scrub: 1,
+            pin: true,
+            onUpdate: (self) => {
+                gsap.to("#reel-progress", { xPercent: -100 + (self.progress * 100), duration: 0.1 });
+            }
+        }
+    });
+
+    // Inner reverse parallax for reel images
+    gsap.utils.toArray(".reel-img").forEach(img => {
+        gsap.to(img, {
+            y: "15%",
+            ease: "none",
+            scrollTrigger: {
+                trigger: img.parentElement,
+                containerAnimation: reelTween,
+                start: "left right",
+                end: "right left",
+                scrub: true
+            }
+        });
+    });
+
+    // 7. CTA Magnetic Effects
+    const magneticBtn = document.querySelector("#magnetic-btn");
+    const magneticTarget = document.querySelector("#cta-ready");
+
+    const applyMagnetic = (el, strength = 0.2) => {
+        el.addEventListener("pointermove", (e) => {
+            const r = el.getBoundingClientRect();
+            gsap.to(el, {
+                x: (e.clientX - r.left - r.width/2) * strength,
+                y: (e.clientY - r.top - r.height/2) * strength,
+                duration: 0.4,
+                ease: "power2.out"
+            });
+            gsap.to(cursor, { scale: 8, opacity: 0.15, duration: 0.3, backgroundColor: "#960018" });
+        });
+        el.addEventListener("pointerleave", () => {
+            gsap.to(el, { x: 0, y: 0, duration: 0.6, ease: "elastic.out(1, 0.3)" });
+            gsap.to(cursor, { scale: 1, opacity: 1, duration: 0.3, backgroundColor: "#FAFAFA" });
+        });
+    }
+
+    applyMagnetic(magneticBtn, 0.4);
+    applyMagnetic(magneticTarget, 0.1);
+
+    // 8. Scroll Progress Readout
+    lenis.on('scroll', ({ progress }) => {
+        document.querySelector("#progress-bar").style.width = (progress * 100) + "%";
+    });
+
+</script>
+</div>
+  
+  
+</body></html>

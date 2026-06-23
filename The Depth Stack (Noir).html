@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html><head>
+  <meta charset="utf-8">
+  <meta name="kombai-design-canvas" content="true">
+  <base href="http://localhost:18965/">
+  
+  
+  <script src="https://unpkg.com/@tailwindcss/browser@4"></script>
+  
+  <style>html, body { margin: 0; padding: 0; } #root { display: contents; }</style>
+</head><body>
+  <div id="root">
+<style data-kid="0">
+    @import url('https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@300;400;700&display=swap');
+
+    :root {
+        --noir-bg: #050505;
+        --noir-text: #FAFAFA;
+        --crimson: #960018;
+    }
+
+    body {
+        background-color: var(--noir-bg);
+        color: var(--noir-text);
+        margin: 0;
+        font-family: 'Space Grotesk', sans-serif;
+        overflow-x: hidden;
+    }
+
+    .font-anton { font-family: 'Anton', sans-serif; }
+    .font-space { font-family: 'Space Grotesk', sans-serif; }
+
+    .text-outline {
+        -webkit-text-stroke: 1px var(--noir-text);
+        color: transparent;
+    }
+    .text-outline-crimson {
+        -webkit-text-stroke: 1px var(--crimson);
+        color: transparent;
+    }
+
+    /* Glassmorphism */
+    .glass-hud {
+        background: rgba(255, 255, 255, 0.03);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    /* Stacking Effect */
+    .stack-section {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        width: 100%;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        background-color: var(--noir-bg);
+        transform-origin: center top;
+        will-change: transform, opacity;
+        border-bottom: 1px solid rgba(150, 0, 24, 0.05);
+    }
+
+    /* Grain Overlay */
+    .grain {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 999;
+        opacity: 0.03;
+        background-image: url("https://grainy-gradients.vercel.app/noise.svg");
+    }
+
+    /* Custom Cursor */
+    #custom-cursor {
+        width: 24px;
+        height: 24px;
+        background: var(--crimson);
+        border-radius: 50%;
+        position: fixed;
+        pointer-events: none;
+        z-index: 9999;
+        mix-blend-difference: difference;
+        transform: translate(-50%, -50%);
+    }
+
+    /* Technical grid */
+    .tech-grid {
+        background-image: radial-gradient(rgba(250, 250, 250, 0.05) 1px, transparent 1px);
+        background-size: 30px 30px;
+    }
+
+    /* 3D Perspective for ROI */
+    .perspective-container {
+        perspective: 1200px;
+    }
+    .tilt-card {
+        transform-style: preserve-3d;
+        will-change: transform;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: var(--noir-bg); }
+    ::-webkit-scrollbar-thumb { background: var(--crimson); }
+
+    /* Scanline Animation */
+    @keyframes scan {
+        0% { transform: translateY(-100%); }
+        100% { transform: translateY(200%); }
+    }
+    .scanline {
+        position: absolute;
+        width: 100%;
+        height: 2px;
+        background: rgba(150, 0, 24, 0.2);
+        box-shadow: 0 0 15px var(--crimson);
+        animation: scan 4s linear infinite;
+        z-index: 5;
+    }
+
+    /* Reveal animations */
+    .reveal-mask {
+        clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+    }
+
+    .no-select { user-select: none; }
+</style>
+
+<div class="grain" data-kid="1"></div>
+<div id="custom-cursor" data-kid="2"></div>
+
+
+<nav class="fixed top-0 left-0 w-full z-[100] px-12 py-10 flex justify-between items-center mix-blend-difference" data-kid="3">
+    <div class="font-anton text-4xl tracking-tighter text-[#FAFAFA]" data-kid="4">NEVANSHA</div>
+    <div class="hidden md:flex gap-16 font-space text-[11px] font-bold tracking-[0.5em] uppercase opacity-80" data-kid="5">
+        <a href="#layer-01" class="hover:text-[var(--crimson)] transition-colors" data-kid="6">01 / Surface</a>
+        <a href="#layer-02" class="hover:text-[var(--crimson)] transition-colors" data-kid="7">02 / Core</a>
+        <a href="#layer-03" class="hover:text-[var(--crimson)] transition-colors" data-kid="8">03 / Impact</a>
+        <a href="#layer-04" class="hover:text-[var(--crimson)] transition-colors" data-kid="9">04 / Elite</a>
+    </div>
+    <div class="font-anton text-lg tracking-widest text-[#FAFAFA] border-b-2 border-[#FAFAFA]/20 pb-1 hover:border-[var(--crimson)] transition-all cursor-pointer" data-kid="10">
+        INITIATE CONTACT
+    </div>
+</nav>
+
+<main class="relative" data-kid="11">
+    
+    
+    <section id="layer-01" class="stack-section z-10 tech-grid" data-kid="12">
+        <div class="absolute inset-0 z-0 opacity-40" data-kid="13">
+            <img src="https://images.unsplash.com/photo-1741423475294-946b21223950?auto=format&w=1920&q=80&fit=crop" class="w-full h-full object-cover grayscale brightness-75 contrast-125" decoding="async" loading="lazy" data-kid="14">
+        </div>
+        
+        <div class="relative z-10 flex flex-col items-center justify-center text-center px-6" data-kid="15">
+            <span class="font-space text-[var(--crimson)] tracking-[2em] uppercase text-[10px] mb-12 block ml-[2em]" data-kid="16">Layer 01 // Surface</span>
+            <h1 class="font-anton text-[22vw] leading-[0.75] text-[#FAFAFA] uppercase no-select tracking-tighter mix-blend-difference" data-kid="17">
+                NEVANSHA
+            </h1>
+            <div class="mt-16 flex flex-col items-center gap-6" data-kid="18">
+                <div class="h-[100px] w-[1px] bg-gradient-to-b from-[var(--crimson)] to-transparent" data-kid="19"></div>
+                <p class="font-space text-xs tracking-[0.8em] text-[#FAFAFA]/40 uppercase ml-[0.8em]" data-kid="20">Architecting Elite Content Systems</p>
+            </div>
+        </div>
+
+        
+        <div class="absolute bottom-12 left-12 glass-hud p-6 font-space text-[9px] tracking-widest text-[#FAFAFA]/40 uppercase" data-kid="21">
+            <div class="flex items-center gap-3 mb-2" data-kid="22">
+                <div class="w-1.5 h-1.5 rounded-full bg-[var(--crimson)] animate-pulse" data-kid="23"></div>
+                <span class="text-[#FAFAFA]/80" data-kid="24">STREAM_ACTIVE</span>
+            </div>
+            <div data-kid="25">STATION: NEV_STU_02</div>
+            <div class="mt-4 flex gap-4 opacity-50" data-kid="26">
+                <span data-kid="27">X: 12.42</span>
+                <span data-kid="28">Y: 88.19</span>
+            </div>
+        </div>
+    </section>
+
+    
+    <section id="layer-02" class="stack-section z-20 bg-[var(--noir-bg)] border-t border-white/5 shadow-[0_-50px_100px_rgba(0,0,0,0.8)]" data-kid="29">
+        <div class="grid grid-cols-1 lg:grid-cols-2 h-full" data-kid="30">
+            
+            <div class="relative flex flex-col justify-center px-16 md:px-32 py-24 bg-[#FAFAFA] text-[var(--noir-bg)]" data-kid="31">
+                <div class="absolute top-12 left-12 font-space text-[10px] tracking-widest uppercase opacity-40" data-kid="32">System Audit // Chaos</div>
+                <h2 class="font-anton text-[10vw] leading-[0.85] mb-12 uppercase" data-kid="33">THE<br data-kid="34">VOID.</h2>
+                <div class="grid grid-cols-2 gap-6 opacity-40 grayscale filter blur-[1px] hover:blur-0 transition-all duration-700" data-kid="35">
+                    <img src="https://images.pexels.com/photos/6029136/pexels-photo-6029136.jpeg?auto=compress&cs=tinysrgb&w=400&q=80" class="w-full h-40 object-cover rotate-3" decoding="async" loading="lazy" data-kid="36">
+                    <img src="https://images.pexels.com/photos/8386724/pexels-photo-8386724.jpeg?auto=compress&cs=tinysrgb&w=400&q=80" class="w-full h-40 object-cover -rotate-6" decoding="async" loading="lazy" data-kid="37">
+                </div>
+                <p class="mt-16 font-space text-lg max-w-sm border-l-4 border-[var(--crimson)] pl-8 py-2 uppercase font-bold tracking-tight" data-kid="38">
+                    Brands screaming into the silence. Fragmented visuals. Zero retention.
+                </p>
+            </div>
+            
+            
+            <div class="relative flex flex-col justify-center px-16 md:px-32 py-24 bg-[var(--noir-bg)] text-[#FAFAFA]" data-kid="39">
+                <div class="absolute top-12 right-12 font-space text-[10px] tracking-widest uppercase opacity-40 text-[var(--crimson)]" data-kid="40">Architecture // Fix</div>
+                <h2 class="font-anton text-[10vw] leading-[0.85] mb-12 uppercase text-outline-crimson" data-kid="41">THE<br data-kid="42">STRUCTURE.</h2>
+                <div class="w-32 h-1 bg-[var(--crimson)] mb-16" data-kid="43"></div>
+                <p class="font-anton text-4xl md:text-6xl leading-[0.9] uppercase tracking-tighter" data-kid="44">
+                    WE CONVERT<br data-kid="45">CHAOS INTO<br data-kid="46">ELITE COHESION.
+                </p>
+                <div class="mt-20 flex items-center gap-6" data-kid="47">
+                    <button class="bg-[var(--crimson)] text-[#FAFAFA] px-10 py-4 font-anton text-xl uppercase hover:bg-white hover:text-black transition-all" data-kid="48">Start the Fix</button>
+                    <span class="font-space text-[10px] tracking-[0.4em] opacity-40 uppercase" data-kid="49">Systemic Cure.</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <section id="layer-03" class="stack-section z-30 bg-[#080808] border-t border-white/5 shadow-[0_-50px_100px_rgba(0,0,0,0.8)] overflow-hidden" data-kid="50">
+        <div class="absolute inset-0 tech-grid opacity-10" data-kid="51"></div>
+        
+        <div class="container mx-auto px-12 h-full flex flex-col lg:flex-row items-center gap-20 relative z-10" data-kid="52">
+            <div class="lg:w-1/2" data-kid="53">
+                <span class="font-space text-[var(--crimson)] tracking-[1em] uppercase text-[10px] mb-8 block" data-kid="54">Layer 03 // Impact</span>
+                <h2 class="font-anton text-8xl md:text-[9vw] text-[#FAFAFA] leading-[0.8] mb-12 uppercase" data-kid="55">MEASURED<br data-kid="56"><span class="text-outline" data-kid="57">RESULTS.</span></h2>
+                <p class="font-space text-xl text-[#FAFAFA]/60 max-w-md leading-relaxed uppercase tracking-tight" data-kid="58">
+                    We peel back the layers of brand noise to reveal raw conversion potential. Elite systems don't guess. They dominate.
+                </p>
+                
+                <div class="mt-16 grid grid-cols-2 gap-12 border-t border-white/10 pt-12" data-kid="59">
+                    <div data-kid="60">
+                        <div class="font-anton text-5xl text-[var(--crimson)] mb-2" data-kid="61">12M+</div>
+                        <div class="font-space text-[10px] tracking-widest text-[#FAFAFA]/40 uppercase" data-kid="62">Total Reach</div>
+                    </div>
+                    <div data-kid="63">
+                        <div class="font-anton text-5xl text-[#FAFAFA] mb-2" data-kid="64">84%</div>
+                        <div class="font-space text-[10px] tracking-widest text-[#FAFAFA]/40 uppercase" data-kid="65">Retention Avg</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:w-1/2 flex items-center justify-center perspective-container w-full h-[600px]" data-kid="66">
+                
+                <div class="tilt-card glass-hud w-full max-w-lg p-12 md:p-20 relative border-[#960018]/20 shadow-[0_0_80px_rgba(150,0,24,0.1)]" data-kid="67">
+                    <div class="scanline" data-kid="68"></div>
+                    
+                    <div class="absolute top-8 left-8" data-kid="69">
+                        <div class="flex items-center gap-2" data-kid="70">
+                            <div class="w-2 h-2 rounded-full bg-[var(--crimson)]" data-kid="71"></div>
+                            <span class="font-space text-[9px] tracking-[0.5em] text-[#FAFAFA]/60 uppercase" data-kid="72">ROI_ENGINE_V2</span>
+                        </div>
+                    </div>
+
+                    <div class="relative z-10 py-12" data-kid="73">
+                        <div class="font-anton text-[12vw] md:text-[10rem] text-[#FAFAFA] leading-none mb-6" data-kid="74">300%</div>
+                        <div class="font-space text-xl md:text-2xl tracking-[0.3em] text-[var(--crimson)] uppercase font-bold" data-kid="75">Engagement Multiplier</div>
+                    </div>
+
+                    <div class="absolute bottom-8 right-8 text-right" data-kid="76">
+                        <div class="font-space text-[8px] text-[#FAFAFA]/30 tracking-widest uppercase" data-kid="77">
+                            LAT: 51.5074° N<br data-kid="78">LONG: 0.1278° W
+                        </div>
+                    </div>
+
+                    
+                    <div class="absolute -top-1 -left-1 w-12 h-12 border-l-2 border-t-2 border-[var(--crimson)]" data-kid="79"></div>
+                    <div class="absolute -bottom-1 -right-1 w-12 h-12 border-r-2 border-b-2 border-[var(--crimson)]" data-kid="80"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <section id="layer-04" class="stack-section z-40 bg-[var(--noir-bg)] border-t border-white/5 shadow-[0_-50px_100px_rgba(0,0,0,0.9)]" data-kid="81">
+        <div class="absolute inset-0 opacity-10 grayscale pointer-events-none" data-kid="82">
+            <video src="https://videos.pexels.com/video-files/6491686/6491686-hd_720_1366_25fps.mp4" poster="https://images.pexels.com/videos/6491686/pexels-photo-6491686.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=1200&w=630" autoplay muted loop playsinline class="w-full h-full object-cover" data-kid="83"></video>
+        </div>
+
+        <div class="relative z-10 w-full h-full flex flex-col" data-kid="84">
+            <div class="flex justify-between items-end px-12 pt-48 pb-12" data-kid="85">
+                <div data-kid="86">
+                    <span class="font-space text-[var(--crimson)] tracking-[1em] uppercase text-[10px] mb-6 block" data-kid="87">Layer 04 // Elite</span>
+                    <h2 class="font-anton text-8xl md:text-[10vw] text-[#FAFAFA] leading-none uppercase" data-kid="88">DOMINATE<br data-kid="89">THE VOID.</h2>
+                </div>
+                <div class="hidden lg:block max-w-xs mb-4" data-kid="90">
+                    <p class="font-space text-xs tracking-widest text-[#FAFAFA]/40 leading-relaxed uppercase" data-kid="91">
+                        Uncompromising production value. Systemic growth loops. Architecture that demands attention.
+                    </p>
+                </div>
+            </div>
+
+            <div class="flex-1 px-12 pb-24 grid grid-cols-1 md:grid-cols-3 gap-8" data-kid="92">
+                <div class="group relative overflow-hidden bg-zinc-900/50 border border-white/5 hover:border-[var(--crimson)]/50 transition-all duration-700" data-kid="93">
+                    <img src="https://images.unsplash.com/photo-1759350075334-19e4854dd5c8?auto=format&w=800&q=80&fit=crop" class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-110 transition-all duration-1000" decoding="async" loading="lazy" data-kid="94">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent flex flex-col justify-end p-8" data-kid="95">
+                        <span class="font-anton text-3xl uppercase mb-2" data-kid="96">GIVENCHY NOIR</span>
+                        <span class="font-space text-[9px] tracking-widest text-[#FAFAFA]/40 uppercase" data-kid="97">Visual Campaign</span>
+                    </div>
+                </div>
+                <div class="group relative overflow-hidden bg-zinc-900/50 border border-white/5 hover:border-[var(--crimson)]/50 transition-all duration-700" data-kid="98">
+                    <img src="https://images.unsplash.com/photo-1761882469824-f77e7c07e85a?auto=format&w=800&q=80&fit=crop" class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-110 transition-all duration-1000" decoding="async" loading="lazy" data-kid="99">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent flex flex-col justify-end p-8" data-kid="100">
+                        <span class="font-anton text-3xl uppercase mb-2" data-kid="101">AVANT SESSIONS</span>
+                        <span class="font-space text-[9px] tracking-widest text-[#FAFAFA]/40 uppercase" data-kid="102">Editorial Film</span>
+                    </div>
+                </div>
+                <div class="group relative overflow-hidden bg-zinc-900/50 border border-white/5 hover:border-[var(--crimson)]/50 transition-all duration-700" data-kid="103">
+                    <img src="https://images.unsplash.com/photo-1770062421988-7929b4748e29?auto=format&w=800&q=80&fit=crop" class="absolute inset-0 w-full h-full object-cover grayscale opacity-30 group-hover:opacity-10 transition-opacity duration-700" decoding="async" loading="lazy" data-kid="104">
+                    <div class="absolute inset-0 flex items-center justify-center p-12 text-center bg-transparent group-hover:bg-[var(--crimson)]/80 transition-colors duration-500" data-kid="105">
+                        <div class="flex flex-col items-center relative z-10" data-kid="106">
+                            <h3 class="font-anton text-5xl uppercase mb-8" data-kid="107">Ready to Scale?</h3>
+                            <button class="bg-white text-black font-anton text-xl px-12 py-5 uppercase hover:bg-black hover:text-white transition-all shadow-2xl" data-kid="108">Start Your Fix</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <footer class="relative z-50 bg-[var(--noir-bg)] py-40 px-12 border-t-2 border-[var(--crimson)]/30" data-kid="109">
+        <div class="max-w-screen-2xl mx-auto flex flex-col items-center text-center" data-kid="110">
+            <div class="font-anton text-[15vw] leading-none mb-20 text-outline-crimson opacity-30 uppercase no-select" data-kid="111">NEVANSHA</div>
+            <div class="grid grid-cols-1 md:grid-cols-3 w-full gap-16 font-space text-[10px] tracking-[0.5em] uppercase opacity-60" data-kid="112">
+                <div class="md:text-left" data-kid="113">© 2024 NEVANSHA STUDIO // V.02 STACK</div>
+                <div class="flex justify-center gap-12" data-kid="114">
+                    <a href="#" class="hover:text-[var(--crimson)]" data-kid="115">Instagram</a>
+                    <a href="#" class="hover:text-[var(--crimson)]" data-kid="116">LinkedIn</a>
+                    <a href="#" class="hover:text-[var(--crimson)]" data-kid="117">Studio Archive</a>
+                </div>
+                <div class="md:text-right" data-kid="118">Architecting the future of attention.</div>
+            </div>
+        </div>
+    </footer>
+
+</main>
+
+<link rel="stylesheet" href="https://unpkg.com/lenis@1/dist/lenis.css" data-kid="119">
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js" data-kid="120"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js" data-kid="121"></script>
+<script data-kid="122">gsap.registerPlugin(ScrollTrigger);</script>
+<script type="module" data-kid="123">
+    import Lenis from "https://esm.sh/lenis@1"
+    
+    // Initialize Lenis
+    const lenis = new Lenis({
+        duration: 1.5,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        smoothWheel: true,
+    });
+
+    function raf(time) {
+        lenis.raf(time);
+        requestAnimationFrame(raf);
+    }
+    requestAnimationFrame(raf);
+
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Custom Cursor
+    const cursor = document.getElementById('custom-cursor');
+    document.addEventListener('mousemove', (e) => {
+        gsap.to(cursor, {
+            x: e.clientX,
+            y: e.clientY,
+            duration: 0.3,
+            ease: "power2.out"
+        });
+    });
+
+    // Handle hovering over links for cursor scale
+    const interactiveElements = document.querySelectorAll('a, button, .cursor-pointer');
+    interactiveElements.forEach(el => {
+        el.addEventListener('mouseenter', () => {
+            gsap.to(cursor, { scale: 3, backgroundColor: 'white' });
+        });
+        el.addEventListener('mouseleave', () => {
+            gsap.to(cursor, { scale: 1, backgroundColor: '#960018' });
+        });
+    });
+
+    // 3D Tilt Effect for ROI Card
+    const tiltCard = document.querySelector('.tilt-card');
+    const perspectiveContainer = document.querySelector('.perspective-container');
+
+    if (perspectiveContainer && tiltCard) {
+        perspectiveContainer.addEventListener('mousemove', (e) => {
+            const rect = perspectiveContainer.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+            
+            const rotateX = (centerY - y) / 10;
+            const rotateY = (x - centerX) / 10;
+            
+            gsap.to(tiltCard, {
+                rotateX: rotateX,
+                rotateY: rotateY,
+                duration: 0.5,
+                ease: "power2.out"
+            });
+        });
+
+        perspectiveContainer.addEventListener('mouseleave', () => {
+            gsap.to(tiltCard, {
+                rotateX: 0,
+                rotateY: 0,
+                duration: 1,
+                ease: "power3.out"
+            });
+        });
+    }
+
+    // Scroll Animations for Stacking Layers
+    const sections = gsap.utils.toArray('.stack-section');
+    
+    sections.forEach((section, i) => {
+        if (i < sections.length - 1) {
+            const nextSection = sections[i + 1];
+            
+            // "Peel" or "Shrink" the current section as the next one arrives
+            gsap.to(section, {
+                scale: 0.92,
+                opacity: 0,
+                y: -150,
+                filter: "blur(4px)",
+                scrollTrigger: {
+                    trigger: nextSection,
+                    start: "top 95%",
+                    end: "top 10%",
+                    scrub: true,
+                }
+            });
+        }
+    });
+
+    // Reveal animations for content inside layers
+    gsap.utils.toArray('h2, .font-anton.text-4xl, p').forEach(el => {
+        gsap.from(el, {
+            y: 50,
+            opacity: 0,
+            duration: 1,
+            scrollTrigger: {
+                trigger: el,
+                start: "top 90%",
+                toggleActions: "play none none reverse"
+            }
+        });
+    });
+
+</script>
+</div>
+  
+  
+</body></html>
